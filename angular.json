@@ -29,7 +29,7 @@
               "src/manifest.webmanifest",
               "src/assets"
             ],
-            "styles": ["src/main.scss"],
+            "styles": ["src/main.scss", "node_modules/@fortawesome/fontawesome-free/css/all.min.css"],
             "scripts": [],
             "vendorChunk": true,
             "extractLicenses": false,
