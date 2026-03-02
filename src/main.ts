@@ -4,16 +4,30 @@
  * For app-specific initialization, use `app/app.component.ts`.
  */
 
-import { enableProdMode } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { enableProdMode, importProvidersFrom } from '@angular/core';
 
-import { AppModule } from '@app/app.module';
 import { environment } from '@env/environment';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { ServiceWorkerModule } from '@angular/service-worker';
+import { TranslateModule } from '@ngx-translate/core';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { AppComponent } from './app/app.component';
+import { provideRouter } from '@angular/router';
+import { APP_ROUTES } from '@app/app.routes';
 
 if (environment.production) {
   enableProdMode();
 }
 
-platformBrowserDynamic()
-  .bootstrapModule(AppModule)
-  .catch((err) => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [
+    importProvidersFrom(
+      ServiceWorkerModule.register('./ngsw-worker.js', { enabled: environment.production }),
+      TranslateModule.forRoot(),
+      NgbModule
+    ),
+    provideHttpClient(withInterceptorsFromDi()),
+    provideRouter(APP_ROUTES),
+  ],
+}).catch((err) => console.error(err));
