@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { I18nService } from './i18n.service';
 import { NgbDropdown, NgbDropdownToggle, NgbDropdownMenu } from '@ng-bootstrap/ng-bootstrap';
@@ -10,14 +10,13 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './language-selector.component.html',
   styleUrls: ['./language-selector.component.scss'],
   imports: [NgbDropdown, NgClass, NgbDropdownToggle, NgbDropdownMenu, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LanguageSelectorComponent implements OnInit {
+export class LanguageSelectorComponent {
   @Input() inNavbar = false;
   @Input() menuClass = '';
 
   constructor(private i18nService: I18nService) {}
-
-  ngOnInit() {}
 
   setLanguage(language: string) {
     this.i18nService.language = language;

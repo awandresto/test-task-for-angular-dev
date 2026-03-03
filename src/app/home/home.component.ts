@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { finalize } from 'rxjs/operators';
 
 import { QuoteService } from './quote.service';
@@ -10,12 +10,13 @@ import { LoaderComponent } from '../@shared/loader/loader.component';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
   imports: [TranslateDirective, LoaderComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements OnInit {
   quote: string | undefined;
   isLoading = false;
 
-  constructor(private quoteService: QuoteService) {}
+  constructor(private quoteService: QuoteService, private cd: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.isLoading = true;
@@ -24,6 +25,7 @@ export class HomeComponent implements OnInit {
       .pipe(
         finalize(() => {
           this.isLoading = false;
+          this.cd.markForCheck();
         })
       )
       .subscribe((quote: string) => {

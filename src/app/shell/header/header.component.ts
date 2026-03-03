@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { AuthenticationService, CredentialsService } from '@app/auth';
@@ -20,8 +20,9 @@ import { LanguageSelectorComponent } from '../../i18n/language-selector.componen
     NgbDropdownToggle,
     NgbDropdownMenu,
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent {
   menuHidden = true;
 
   constructor(
@@ -29,8 +30,6 @@ export class HeaderComponent implements OnInit {
     private authenticationService: AuthenticationService,
     private credentialsService: CredentialsService
   ) {}
-
-  ngOnInit() {}
 
   toggleMenu() {
     this.menuHidden = !this.menuHidden;

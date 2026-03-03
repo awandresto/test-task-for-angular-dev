@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UntypedFormGroup, UntypedFormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
@@ -17,8 +17,9 @@ const log = new Logger('Login');
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
   imports: [TranslateDirective, LanguageSelectorComponent, ReactiveFormsModule, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent {
   version: string | null = environment.version;
   error: string | undefined;
   loginForm!: UntypedFormGroup;
@@ -32,8 +33,6 @@ export class LoginComponent implements OnInit {
   ) {
     this.createForm();
   }
-
-  ngOnInit() {}
 
   login() {
     this.isLoading = true;

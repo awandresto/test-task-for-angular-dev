@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeaderComponent } from './header/header.component';
 import { RouterOutlet } from '@angular/router';
 
@@ -7,9 +7,6 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './shell.component.html',
   styleUrls: ['./shell.component.scss'],
   imports: [HeaderComponent, RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ShellComponent implements OnInit {
-  constructor() {}
-
-  ngOnInit() {}
-}
+export class ShellComponent {}
