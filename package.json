@@ -3,20 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "ng": "ng",
-    "build": "npm run write:env -s && nx build --configuration production",
-    "start": "npm run write:env -s && nx serve --proxy-config proxy.conf.js",
+    "build": "npm run write:env -s && nx build ng-x-rocket --configuration=production",
+    "start": "npm run write:env -s && nx serve ng-x-rocket --proxy-config proxy.conf.js",
     "serve:sw": "npm run build -s && npx http-server ./dist -p 4200",
-    "lint": "nx lint && stylelint \"src/**/*.scss\" --syntax scss && htmlhint \"src\" --config .htmlhintrc",
-    "test": "npm run write:env -s && nx test",
-    "test:ci": "npm run write:env -s && npm run lint -s && nx test --configuration=ci",
-    "e2e": "npm run write:env -s && nx e2e",
-    "translations:extract": "ngx-translate-extract --input ./src --output ./src/translations/template.json --format=json --clean --sort",
-    "docs": "hads ./docs -o",
-    "write:env": "ngx-scripts env npm_package_version",
-    "prettier": "prettier --write \"./{src,e2e}/**/*.{ts,js,html,scss}\"",
-    "prettier:check": "prettier --list-different \"./{src,e2e}/**/*.{ts,js,html,scss}\"",
-    "postinstall": "npm run prettier -s",
+    "lint": "nx lint ng-x-rocket && stylelint \"apps/ng-x-rocket/src/**/*.scss\" --syntax scss && htmlhint \"apps/ng-x-rocket/src\" --config .htmlhintrc",
+    "test": "npm run write:env -s && nx test ng-x-rocket",
+    "test:ci": "npm run write:env -s && npm run lint -s && nx test ng-x-rocket --configuration=ci",
+    "e2e": "npm run write:env -s && nx e2e ng-x-rocket",
+    "translations:extract": "ngx-translate-extract --input apps/ng-x-rocket/src --output apps/ng-x-rocket/src/translations/template.json --format=json --clean --sort",
+    "write:env": "ngx-scripts apps/ng-x-rocket/src/env npm_package_version",
+    "prettier": "prettier --write \"./{apps,libs,e2e}/**/*.{ts,js,html,scss}\"",
+    "prettier:check": "prettier --list-different \"./{apps,libs,e2e}/**/*.{ts,js,html,scss}\"",
     "generate": "nx generate"
   },
   "dependencies": {
@@ -90,5 +87,6 @@
     "hooks": {
       "pre-commit": "pretty-quick --staged"
     }
-  }
+  },
+  "nx": {}
 }

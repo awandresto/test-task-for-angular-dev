@@ -54,8 +54,8 @@ yarn-error.log
 testem.log
 /typings
 /reports
-/src/translations/template.*
-/src/environments/.env.*
+/apps/ng-x-rocket/src/translations/template.*
+/apps/ng-x-rocket/src/environments/.env.*
 
 # System Files
 .DS_Store

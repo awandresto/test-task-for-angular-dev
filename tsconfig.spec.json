@@ -3,17 +3,12 @@
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
     "allowJs": true,
-    "types": [
-      "jest",
-      "node"
-    ]
+    "types": ["jest", "node"]
   },
-  "files": [
-    "src/polyfills.ts"
-  ],
+  "files": ["apps/ng-x-rocket/src/polyfills.ts"],
   "include": [
-    "src/**/*.spec.ts",
-    "src/**/*.mock.ts",
-    "src/**/*.d.ts"
+    "apps/ng-x-rocket/src/**/*.spec.ts",
+    "apps/ng-x-rocket/src/**/*.mock.ts",
+    "apps/ng-x-rocket/src/**/*.d.ts"
   ]
 }

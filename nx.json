@@ -19,5 +19,5 @@
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
     "production": ["default"]
   },
-  "nxCloudId": "69abd50d6cfce209181b7e82"
+  "nxCloudId": "69abe54d0c761ef0c03da49e"
 }
