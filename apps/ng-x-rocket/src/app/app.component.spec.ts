@@ -8,8 +8,7 @@ import { AppComponent } from './app.component';
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [RouterTestingModule, TranslateModule.forRoot(), CoreModule],
-      declarations: [AppComponent],
+      imports: [AppComponent, RouterTestingModule, TranslateModule.forRoot(), CoreModule],
       providers: [],
     }).compileComponents();
   }));

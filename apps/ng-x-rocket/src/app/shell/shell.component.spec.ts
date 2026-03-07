@@ -8,7 +8,6 @@ import { AuthenticationService, CredentialsService } from '../auth';
 import { MockAuthenticationService } from '../auth/authentication.service.mock';
 import { MockCredentialsService } from '../auth/credentials.service.mock';
 
-import { I18nModule } from '../i18n';
 import { ShellComponent } from './shell.component';
 import { HeaderComponent } from './header/header.component';
 
@@ -18,12 +17,11 @@ describe('ShellComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [RouterTestingModule, TranslateModule.forRoot(), I18nModule, NgbModule, CoreModule],
+      imports: [HeaderComponent, ShellComponent, RouterTestingModule, TranslateModule.forRoot(), NgbModule, CoreModule],
       providers: [
         { provide: AuthenticationService, useClass: MockAuthenticationService },
         { provide: CredentialsService, useClass: MockCredentialsService },
       ],
-      declarations: [HeaderComponent, ShellComponent],
     }).compileComponents();
   }));
 

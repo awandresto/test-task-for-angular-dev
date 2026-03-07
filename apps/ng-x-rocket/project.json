@@ -90,16 +90,15 @@
       }
     },
     "test": {
-      "executor": "@angular-builders/jest:run",
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "watch": true
+        "jestConfig": "apps/ng-x-rocket/jest.config.ts"
       },
       "configurations": {
         "ci": {
-          "watch": false,
           "ci": true,
-          "coverage": true,
-          "silent": true
+          "codeCoverage": true
         }
       }
     },

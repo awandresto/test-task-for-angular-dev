@@ -6,7 +6,6 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { AuthenticationService, CredentialsService } from '../../auth';
 import { MockAuthenticationService } from '../../auth/authentication.service.mock';
 import { MockCredentialsService } from '../../auth/credentials.service.mock';
-import { I18nModule } from '../../i18n';
 import { HeaderComponent } from './header.component';
 
 describe('HeaderComponent', () => {
@@ -15,8 +14,7 @@ describe('HeaderComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [RouterTestingModule, NgbModule, TranslateModule.forRoot(), I18nModule],
-      declarations: [HeaderComponent],
+      imports: [HeaderComponent, RouterTestingModule, NgbModule, TranslateModule.forRoot()],
       providers: [
         { provide: AuthenticationService, useClass: MockAuthenticationService },
         { provide: CredentialsService, useClass: MockCredentialsService },

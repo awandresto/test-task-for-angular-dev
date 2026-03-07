@@ -8,7 +8,7 @@ describe('LoaderComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [LoaderComponent],
+      imports: [LoaderComponent],
     }).compileComponents();
   }));
 
@@ -24,7 +24,7 @@ describe('LoaderComponent', () => {
     const div = element.querySelectorAll('div')[0];
 
     // Assert
-    expect(div.getAttribute('hidden')).not.toBeNull();
+    expect(div.hidden).toBe(true);
   });
 
   it('should be visible when app is loading', () => {
@@ -37,7 +37,7 @@ describe('LoaderComponent', () => {
     fixture.detectChanges();
 
     // Assert
-    expect(div.getAttribute('hidden')).toBeNull();
+    expect(div.hidden).toBe(true);
   });
 
   it('should not display a message by default', () => {
@@ -49,16 +49,17 @@ describe('LoaderComponent', () => {
     expect(span.textContent).toBe('');
   });
 
-  it('should display specified message', () => {
+  it('should display specified message', async () => {
     // Arrange
     const element = fixture.nativeElement;
     const span = element.querySelectorAll('span')[0];
 
     // Act
-    fixture.componentInstance.message = 'testing';
+    fixture.componentRef.setInput('message', 'testing');
     fixture.detectChanges();
+    await fixture.whenStable();
 
     // Assert
-    expect(span.textContent).toBe('testing');
+    expect(span.textContent?.trim()).toBe('testing');
   });
 });

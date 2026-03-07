@@ -10,8 +10,7 @@ describe('LanguageSelectorComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
-      declarations: [LanguageSelectorComponent],
+      imports: [LanguageSelectorComponent, TranslateModule.forRoot()],
       providers: [I18nService],
     }).compileComponents();
   }));
