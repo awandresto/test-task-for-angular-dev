@@ -6,9 +6,9 @@ import { WeatherData } from './weather-state.models';
 export class WeatherStore {
   private readonly weatherApi = inject(WeatherApi);
 
-  private readonly weather = signal<WeatherData | null>(null);
-  private readonly loading = signal(false);
-  private readonly error = signal<string | null>(null);
+  public readonly weather = signal<WeatherData | null>(null);
+  public readonly loading = signal(false);
+  public readonly error = signal<string | null>(null);
 
   public async loadWeather(): Promise<void> {
     this.loading.set(true);

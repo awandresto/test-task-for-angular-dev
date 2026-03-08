@@ -18,7 +18,8 @@
       "@shared": ["apps/ng-x-rocket/src/app/@shared"],
       "@shared/*": ["apps/ng-x-rocket/src/app/@shared/*"],
       "@env/*": ["apps/ng-x-rocket/src/environments/*"],
-      "weather/state": ["libs/weather/state/src/index.ts"]
+      "weather/state": ["libs/weather/state/src/index.ts"],
+      "weather/ui": ["libs/weather/ui/src/index.ts"]
     }
   }
 }
