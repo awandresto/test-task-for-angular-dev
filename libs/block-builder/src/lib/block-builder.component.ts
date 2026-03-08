@@ -17,19 +17,46 @@ export class BlockBuilderComponent {
   readonly availableKeys = computed(() => Object.keys(this.data));
 
   public getBlockValue(selectedKey: string | null): string {
-    //
-    return '';
+    if (!selectedKey) {
+      return '';
+    }
+
+    const value = this.data[selectedKey];
+
+    if (value === null || value === undefined) {
+      return '';
+    }
+
+    return String(value);
   }
 
   public addBlock(): void {
-    //
+    const keys = this.availableKeys();
+
+    this.blocks.update((items) => [
+      ...items,
+      {
+        id: crypto.randomUUID(),
+        selectedKey: keys.length ? keys[0] : null,
+      },
+    ]);
   }
 
   public removeBlock(id: string): void {
-    //
+    this.blocks.update((items) => items.filter((item) => item.id !== id));
   }
 
   public updateSelectedKey(id: string, $event: Event): void {
-    //
+    const selectElement = $event.target as HTMLSelectElement;
+    this.blocks.update((items) =>
+      items.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              selectedKey: selectElement.value,
+            }
+          : item,
+      ),
+    );
   }
 }
