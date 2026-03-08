@@ -1,0 +1,25 @@
+<div class="block-builder">
+  <div class="block-builder__list">
+    @for (block of blocks(); track block.id) {
+      <div class="block-builder__item">
+        <select
+          class="block-builder__select"
+          [value]="block.selectedKey ?? ''"
+          (change)="updateSelectedKey(block.id, $event)"
+        >
+          @for (key of availableKeys(); track key) {
+            <option [value]="key">{{ key }}</option>
+          }
+        </select>
+
+        <span class="block-builder__value">
+          {{ getBlockValue(block.selectedKey) }}
+        </span>
+
+        <button type="button" class="block-builder__remove" (click)="removeBlock(block.id)">Remove</button>
+      </div>
+    }
+  </div>
+
+  <button type="button" class="block-builder__add" (click)="addBlock()">Add block</button>
+</div>
