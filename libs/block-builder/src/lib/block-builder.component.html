@@ -1,7 +1,9 @@
 <div class="block-builder">
-  <div class="block-builder__list">
+  <div cdkDropList class="block-builder__list" (cdkDropListDropped)="dragDrop($event)">
     @for (block of blocks(); track block.id) {
-      <div class="block-builder__item border bg-white">
+      <div class="block-builder__item border bg-white" cdkDrag>
+        <div class="block-builder__drag-handle" cdkDragHandle>☰</div>
+
         <select
           class="block-builder__select"
           [value]="block.selectedKey ?? ''"

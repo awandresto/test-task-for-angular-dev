@@ -15,11 +15,16 @@
 
   &__item {
     display: grid;
-    grid-template-columns: 200px 1fr auto;
+    grid-template-columns: auto 200px 1fr auto;
     align-items: center;
     gap: 12px;
     padding: 12px;
     border-radius: 8px;
+  }
+
+  &__drag-handle {
+    cursor: grab;
+    user-select: none;
   }
 
   &__select {

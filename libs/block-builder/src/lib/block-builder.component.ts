@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, Input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BlockBuilderData, BlockBuilderItem } from './block-builder.models';
+import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'lib-block-builder',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, DragDropModule],
   templateUrl: './block-builder.component.html',
   styleUrl: './block-builder.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,5 +59,11 @@ export class BlockBuilderComponent {
           : item,
       ),
     );
+  }
+
+  public dragDrop(event: CdkDragDrop<BlockBuilderItem[]>): void {
+    const current = [...this.blocks()];
+    moveItemInArray(current, event.previousIndex, event.currentIndex);
+    this.blocks.set(current);
   }
 }
