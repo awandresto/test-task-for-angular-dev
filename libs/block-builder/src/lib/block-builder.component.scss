@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+.block-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  &__select {
+    min-width: 180px;
+  }
+
+  &__value {
+    overflow-wrap: anywhere;
+  }
+
+  &__remove,
+  &__add {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    width: 120px;
+    height: 32px;
+    color: #fff;
+  }
+
+  &__add {
+    margin-left: 12px;
+    width: 200px;
+  }
+}

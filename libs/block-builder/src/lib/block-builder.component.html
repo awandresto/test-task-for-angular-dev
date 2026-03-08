@@ -1,7 +1,7 @@
 <div class="block-builder">
   <div class="block-builder__list">
     @for (block of blocks(); track block.id) {
-      <div class="block-builder__item">
+      <div class="block-builder__item border bg-white">
         <select
           class="block-builder__select"
           [value]="block.selectedKey ?? ''"
@@ -16,10 +16,10 @@
           {{ getBlockValue(block.selectedKey) }}
         </span>
 
-        <button type="button" class="block-builder__remove" (click)="removeBlock(block.id)">Remove</button>
+        <button type="button" class="block-builder__remove bg-danger" (click)="removeBlock(block.id)">Remove</button>
       </div>
     }
   </div>
 
-  <button type="button" class="block-builder__add" (click)="addBlock()">Add block</button>
+  <button type="button" class="block-builder__add bg-dark" (click)="addBlock()">Add Block</button>
 </div>
