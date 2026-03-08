@@ -1,5 +1,6 @@
 export interface WeatherData {
-  time: Date;
+  city: string;
+  time: string;
   temperature: string;
   humidity: string;
   current: string;

@@ -6,14 +6,6 @@
   <span>{{ error }}</span>
 }
 
-@if (store.weather(); as weather) {
-  <div>
-    <span>Time: {{ weather.time }}</span>
-    <span>Now: {{ weather.current }}</span>
-    <span>Temperature: {{ weather.temperature }}°C</span><br />
-    <span>Humidity: {{ weather.humidity }}</span>
-    <span>Rain: {{ weather.rain }}%</span>
-    <span>Wind speed: {{ weather.windSpeed }} km/h</span><br />
-    <span>Pressure: {{ weather.pressure }} mm Hg</span>
-  </div>
+@if (!store.loading() && !store.error()) {
+  <lib-block-builder [data]="data()"></lib-block-builder>
 }
