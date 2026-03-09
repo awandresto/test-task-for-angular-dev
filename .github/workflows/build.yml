@@ -1,4 +1,4 @@
-name: Build Epic Dynamic
+name: Build epic/dynamic
 
 on:
   workflow_dispatch:
