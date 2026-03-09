@@ -11,7 +11,7 @@
     "test:ci": "npm run write:env -s && npm run lint -s && nx test ng-x-rocket --configuration=ci",
     "e2e": "npm run write:env -s && nx e2e ng-x-rocket",
     "translations:extract": "ngx-translate-extract --input apps/ng-x-rocket/src --output apps/ng-x-rocket/src/translations/template.json --format=json --clean --sort",
-    "write:env": "ngx-scripts apps/ng-x-rocket/src/env npm_package_version",
+    "write:env": "ngx-scripts apps/ng-x-rocket/src/environments npm_package_version",
     "prettier": "prettier --write \"./{apps,libs,e2e}/**/*.{ts,js,html,scss}\"",
     "prettier:check": "prettier --list-different \"./{apps,libs,e2e}/**/*.{ts,js,html,scss}\"",
     "generate": "nx generate"
